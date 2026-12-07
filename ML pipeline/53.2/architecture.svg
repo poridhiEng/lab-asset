@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="530" fill="#ffffff"/>
+
+  <!-- Left container: Pipeline DAG -->
+  <rect x="20" y="20" width="465" height="490" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="36" y="46" font-size="15" font-weight="700" fill="#0f172a">@dsl.pipeline (shasthyolens-anatomy-pipeline)</text>
+  <text x="36" y="64" font-size="11.5" fill="#475569">kfp==2.18.3 · Typed Root Parameters &amp; 3-Node DAG</text>
+
+  <!-- Root Parameters box -->
+  <rect x="40" y="80" width="425" height="54" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="252" y="102" font-size="13.5" font-weight="700" fill="#78350f" text-anchor="middle">Pipeline Parameters (root.inputDefinitions)</text>
+  <text x="252" y="122" font-size="12" fill="#78350f" text-anchor="middle">learning_rate: float (default 0.05)  ·  epochs: int (default 10)</text>
+
+  <!-- Left branch: @dsl.component prepare_config -> simulate_training -->
+  <rect x="40" y="170" width="205" height="74" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="142" y="192" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">@dsl.component</text>
+  <text x="142" y="211" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">prepare_config</text>
+  <text x="142" y="230" font-size="11" fill="#1e3a8a" text-anchor="middle">returns config_json (str)</text>
+
+  <rect x="40" y="286" width="205" height="84" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="142" y="308" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">@dsl.component</text>
+  <text x="142" y="327" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">simulate_training</text>
+  <text x="142" y="346" font-size="11" fill="#1e3a8a" text-anchor="middle">asserts lr &amp; epochs match</text>
+  <text x="142" y="362" font-size="11" fill="#1e3a8a" text-anchor="middle">returns (1 - lr) ** epochs</text>
+
+  <!-- Right branch: @dsl.container_component -->
+  <rect x="260" y="170" width="205" height="122" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="362" y="192" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">@dsl.container_component</text>
+  <text x="362" y="211" font-size="12.5" font-weight="700" fill="#6d28d9" text-anchor="middle">echo_params_container</text>
+  <text x="362" y="231" font-size="11" fill="#4c1d95" text-anchor="middle">dsl.ContainerSpec</text>
+  <text x="362" y="247" font-size="11" fill="#4c1d95" text-anchor="middle">(v2 replacement for ContainerOp)</text>
+  <text x="362" y="266" font-size="10.5" fill="#5b21b6" text-anchor="middle">command: ['python3', '-c']</text>
+  <text x="362" y="282" font-size="10.5" fill="#5b21b6" text-anchor="middle">image: python:3.12-slim</text>
+
+  <!-- Parameter propagation arrows -->
+  <line x1="142" y1="134" x2="142" y2="167" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="362" y1="134" x2="362" y2="167" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="142" y1="244" x2="142" y2="283" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="150" y="268" font-size="10.5" fill="#334155">config_json</text>
+
+  <!-- Output JSON note -->
+  <rect x="40" y="405" width="425" height="85" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="252" y="429" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Runtime Parameter Verification</text>
+  <text x="252" y="450" font-size="11.5" fill="#1e293b" text-anchor="middle">Run 1: (0.125, 4) → executor_output.json Output = 0.586181640625</text>
+  <text x="252" y="468" font-size="11.5" fill="#1e293b" text-anchor="middle">Run 2: (0.25, 3)  → executor_output.json Output = 0.421875000000</text>
+
+  <line x1="142" y1="370" x2="142" y2="402" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Right top container: Compiled IR YAML -->
+  <rect x="545" y="20" width="435" height="225" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="561" y="46" font-size="15" font-weight="700" fill="#0f172a">Compiled IR YAML (anatomy_pipeline.yaml)</text>
+  <text x="561" y="64" font-size="11.5" fill="#475569">Compiler().compile() · schemaVersion 2.1.0 · 6,639 bytes</text>
+
+  <rect x="565" y="80" width="395" height="66" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="762" y="102" font-size="13" font-weight="700" fill="#0c4a6e" text-anchor="middle">root.dag.tasks &amp; componentInputParameter</text>
+  <text x="762" y="121" font-size="11.5" fill="#0c4a6e" text-anchor="middle">Binds learning_rate &amp; epochs to all 3 tasks</text>
+  <text x="762" y="137" font-size="11" fill="#0369a1" text-anchor="middle">Adds dependentTasks: ['prepare-config'] on simulate-training</text>
+
+  <rect x="565" y="160" width="395" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="762" y="182" font-size="13" font-weight="700" fill="#0c4a6e" text-anchor="middle">deploymentSpec.executors (inspect_anatomy.py)</text>
+  <text x="762" y="201" font-size="11.5" fill="#0c4a6e" text-anchor="middle">@dsl.component → sh -c + kfp.dsl.executor_main</text>
+  <text x="762" y="218" font-size="11.5" fill="#0c4a6e" text-anchor="middle">@dsl.container_component → python3 -c + {{$.inputs.parameters[...]}}</text>
+
+  <line x1="485" y1="125" x2="541" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="513" y="116" font-size="11" fill="#334155" text-anchor="middle">compile</text>
+
+  <!-- Right bottom container: Local Execution Runners -->
+  <rect x="545" y="270" width="435" height="240" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="561" y="296" font-size="15" font-weight="700" fill="#0f172a">Local Execution Runners (kfp.local)</text>
+  <text x="561" y="314" font-size="11.5" fill="#475569">Compare lightweight Python subprocess vs full Docker execution</text>
+
+  <rect x="565" y="330" width="395" height="72" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="762" y="352" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">SubprocessRunner(use_venv=False) · verify_params.py</text>
+  <text x="762" y="371" font-size="11.5" fill="#14532d" text-anchor="middle">Runs @dsl.component DAG fast (~1s/run) → PASS</text>
+  <text x="762" y="388" font-size="11" fill="#b91c1c" text-anchor="middle">Rejects @dsl.container_component (expected RuntimeError)</text>
+
+  <rect x="565" y="418" width="395" height="74" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="762" y="440" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">DockerRunner() · run_docker_pipeline.py</text>
+  <text x="762" y="459" font-size="11.5" fill="#14532d" text-anchor="middle">Runs ALL 3 tasks inside python:3.12-slim containers (~17s)</text>
+  <text x="762" y="476" font-size="11" fill="#15803d" text-anchor="middle">echo-params-container receives lr=0.125, epochs=4 → SUCCESS</text>
+
+  <line x1="485" y1="365" x2="541" y2="365" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="485" y1="452" x2="541" y2="452" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="513" y="356" font-size="10.5" fill="#14532d" text-anchor="middle">run</text>
+  <text x="513" y="443" font-size="10.5" fill="#14532d" text-anchor="middle">docker</text>
+</svg>
